@@ -1,14 +1,13 @@
-import * as path from "path";
-import * as webpack from "webpack";
+import * as path from "node:path";
+import type { Configuration } from "webpack";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 
-// for typescript support
-import "webpack-dev-server";
+import type {} from "webpack-dev-server";
 
-const config: webpack.Configuration = {
+const config: Configuration = {
   entry: { main: "./src/index.ts" },
   output: {
-    path: path.resolve(__dirname, "dist"),
+    path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
   },
   devServer: {
@@ -26,19 +25,17 @@ const config: webpack.Configuration = {
       {
         test: /\.(ts|tsx)$/i,
         loader: "babel-loader",
-        exclude: ["/node_modules/"],
+        exclude: /node_modules/,
       },
     ],
   },
   resolve: {
     extensions: [".tsx", ".ts", ".jsx", ".js"],
     alias: {
-      "@shared": path.resolve(__dirname, "src", "shared"),
-      "@services": path.resolve(__dirname, "src", "services"),
+      "@shared": path.resolve(import.meta.dirname, "src", "shared"),
+      "@services": path.resolve(import.meta.dirname, "src", "services"),
     },
   },
 };
 
-module.exports = () => {
-  return config;
-};
+export default config;

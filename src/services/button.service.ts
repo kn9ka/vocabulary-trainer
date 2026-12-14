@@ -6,7 +6,6 @@ import {
 } from "@shared/constants";
 
 type CustomButton = {
-  value: string;
   hide: () => void;
   show: () => void;
   success: () => void;
@@ -25,14 +24,9 @@ type CreateButtonParams = {
   className?: string;
   onClick: (e: ExtendedButtonEvent) => void;
   onSuccess?: (element: ExtendedHTMLButtonElement) => void;
-  onError?: (element: ExtendedHTMLButtonElement) => void;
 };
 
-interface ButtonServiceInterface {
-  create: (params: CreateButtonParams) => ExtendedHTMLButtonElement;
-}
-
-export class ButtonService implements ButtonServiceInterface {
+export class ButtonService {
   private addSuccessClass(element: ExtendedHTMLButtonElement) {
     element.classList.add(SUCCESS_CLASS);
   }
@@ -63,7 +57,6 @@ export class ButtonService implements ButtonServiceInterface {
     className,
     onClick,
     onSuccess,
-    onError,
   }: CreateButtonParams) {
     let classNames = BASE_CLASS + " " + className;
     if (!visible) classNames += " " + INVISIBLE_CLASS;
@@ -82,9 +75,6 @@ export class ButtonService implements ButtonServiceInterface {
         this.addSuccessClass(element);
       },
       error: () => {
-        if (typeof onError === "function") {
-          onError(element);
-        }
         this.toggleErrorClass(element);
       },
       hide: () => this.hide(element),

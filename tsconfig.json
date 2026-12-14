@@ -1,20 +1,18 @@
 {
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
+    "strict": false,
     "noImplicitAny": true,
     "module": "ESNext",
-    "target": "ES6",
+    "moduleResolution": "bundler",
+    "target": "ES2015",
     "allowJs": false,
     "esModuleInterop": true,
+    "types": ["node"],
     "paths": {
       "@shared/*": ["./src/shared/*"],
-      "@services/*": ["./src/services/*"],
+      "@services/*": ["./src/services/*"]
     }
   },
-  "ts-node": {
-    "compilerOptions": {
-      "module": "CommonJS"
-    },
-  },
-  "include": ["./src"],
+  "include": ["./src", "./webpack.config.mts"]
 }

@@ -4,12 +4,7 @@ type Stats = {
   mostErrorWord: string;
 };
 
-interface StatsServiceInterface {
-  draw: (stats: Stats) => void;
-  show: () => void;
-  hide: () => void;
-}
-export class StatsService implements StatsServiceInterface {
+export class StatsService {
   container: HTMLElement;
   body: HTMLElement;
 

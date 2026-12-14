@@ -12,20 +12,7 @@ type Options = {
   taskCount?: number;
 };
 
-type GameServiceInterface = {
-  letters: string[];
-  shuffledLetters: string[];
-  currentWordErrorCount: number;
-  totalErrorCount: number;
-  wordsCount: number;
-  mostErrorWord: string;
-  wordCountWithoutError: number;
-  increaseErrorCount: () => number;
-  checkLetter: (letter: string) => boolean;
-  getNewWord: () => string;
-};
-
-export class GameService implements GameServiceInterface {
+export class GameService {
   words: Record<string, Word> = {};
   currentWord: Word = null;
   passedCount: number = 0;
@@ -45,9 +32,9 @@ export class GameService implements GameServiceInterface {
   }
 
   private setRandomWord() {
-    const unusedWords = Object.values(this.words)
-      .filter((word) => word.usedCount == 0)
-      .map((word) => word);
+    const unusedWords = Object.values(this.words).filter(
+      (word) => word.usedCount == 0,
+    );
 
     const wordsCount = unusedWords.length;
 
@@ -85,7 +72,7 @@ export class GameService implements GameServiceInterface {
   get totalErrorCount() {
     return Object.values(this.words).reduce(
       (total, word) => total + word.errors,
-      0
+      0,
     );
   }
 
@@ -110,7 +97,7 @@ export class GameService implements GameServiceInterface {
 
   get wordCountWithoutError() {
     const wordsWithoutError = Object.values(this.words).filter(
-      (word) => word.errors === 0
+      (word) => word.errors === 0,
     );
 
     return wordsWithoutError.length;

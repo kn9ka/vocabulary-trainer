@@ -11,17 +11,7 @@ enum ContainerType {
   Answer = "answer",
 }
 
-interface UIServiceInterface {
-  draw: () => void;
-  clear: () => void;
-  setAnswerLetters: (letters: string[]) => void;
-  setVariantLetters: (letters: string[]) => void;
-  setVariantClick: (callback: (e: ExtendedButtonEvent) => void) => void;
-  getCorrectOrder: () => void;
-  findVariantElement: (letter: string) => ExtendedHTMLButtonElement | null;
-}
-
-export class UIService implements UIServiceInterface {
+export class UIService {
   answerContainer: HTMLElement = null;
   variantsContainer: HTMLElement = null;
   elementService: ButtonService;
@@ -54,7 +44,7 @@ export class UIService implements UIServiceInterface {
             answerEl?.show();
           },
           onClick: this.onVariantChoose,
-        })
+        }),
       );
     });
 
@@ -80,13 +70,13 @@ export class UIService implements UIServiceInterface {
     this.clear();
     const variantElements = this.createUIElements(
       this.variantLetters,
-      ContainerType.Variant
+      ContainerType.Variant,
     );
     this.variantsContainer.appendChild(variantElements);
 
     const answerElements = this.createUIElements(
       this.answerLetters,
-      ContainerType.Answer
+      ContainerType.Answer,
     );
     this.answerContainer.appendChild(answerElements);
   }

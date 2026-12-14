@@ -1,16 +1,52 @@
+# Vocabulary Trainer
 
-Run it if you want to develop
+Requires Node.js 26 LTS or newer (see `.nvmrc`).
 
-`npm i`
+Install dependencies from the lockfile:
 
-`npm run start`
+```sh
+npm ci
+```
 
-If you want to build
+Start the development server with hot module replacement:
 
-`npm i`
+```sh
+npm start
+```
 
-`npm run build`
+Build for production (output: `dist/`):
 
+```sh
+npm run build
+```
+
+Check TypeScript types:
+
+```sh
+npm run typecheck
+```
+
+Check for unused dependencies, files, and exports:
+
+```sh
+npm run knip
+```
+
+Format the project:
+
+```sh
+npm run format
+```
+
+Build and run with Docker:
+
+```sh
+docker build -t vocabulary-trainer .
+docker run --rm -p 8080:80 vocabulary-trainer
+```
+
+The Webpack configuration uses Node.js native TypeScript support; `ts-node` is
+no longer required. Bootstrap CSS is loaded from the CDN in `public/index.html`.
 
 https://fundraiseup.notion.site/Frontend-test-dba2aced238f42318ca7e3982e23f84a
 

@@ -2,37 +2,45 @@
   "name": "my-webpack-project",
   "version": "1.0.0",
   "description": "My webpack project",
-  "main": "index.js",
   "scripts": {
     "start": "webpack serve --mode=development",
-    "build": "webpack --mode=production --node-env=production",
+    "build": "webpack --mode=production --config-node-env=production",
     "build:dev": "webpack --mode=development",
-    "build:prod": "webpack --mode=production --node-env=production",
+    "build:prod": "webpack --mode=production --config-node-env=production",
     "watch": "webpack --watch",
-    "serve": "webpack serve"
+    "serve": "webpack serve",
+    "typecheck": "tsc --noEmit",
+    "knip": "knip",
+    "format": "prettier --write ."
   },
   "author": "",
   "license": "ISC",
   "babel": {
     "presets": [
       "@babel/preset-env",
-      "@babel/preset-typescript"
+      [
+        "@babel/preset-typescript",
+        {
+          "onlyRemoveTypeImports": false
+        }
+      ]
     ]
   },
   "devDependencies": {
-    "@babel/core": "^7.22.1",
-    "@babel/preset-env": "^7.22.4",
-    "@babel/preset-typescript": "^7.21.5",
-    "@types/node": "^20.2.5",
-    "@types/webpack": "^5.28.1",
-    "@types/webpack-env": "^1.18.1",
-    "babel-loader": "^9.1.2",
-    "html-webpack-plugin": "^5.5.1",
-    "prettier": "^2.8.8",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.1.3",
-    "webpack": "^5.85.0",
-    "webpack-cli": "^5.1.1",
-    "webpack-dev-server": "^4.15.0"
+    "@babel/core": "^8.1.7",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
+    "@types/node": "^26.6.12",
+    "babel-loader": "^10.1.1",
+    "html-webpack-plugin": "^5.6.8",
+    "knip": "^6.56.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
+  },
+  "engines": {
+    "node": ">=26.0.0"
   }
 }
