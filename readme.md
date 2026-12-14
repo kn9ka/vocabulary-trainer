@@ -1,6 +1,8 @@
 # Vocabulary Trainer
 
-Requires Node.js 26 LTS or newer (see `.nvmrc`).
+[Live app](https://vocabulary-trainer.kn9kaa.workers.dev/)
+
+Requires Node.js 26.12+ (LTS; see `.nvmrc`).
 
 Install dependencies from the lockfile:
 
@@ -38,12 +40,24 @@ Format the project:
 npm run format
 ```
 
-Build and run with Docker:
+Deploy to Cloudflare Workers Static Assets:
 
 ```sh
-docker build -t vocabulary-trainer .
-docker run --rm -p 8080:80 vocabulary-trainer
+npx cf auth login
+npm run deploy
 ```
+
+Check the deployment package without publishing:
+
+```sh
+npm run deploy:check
+```
+
+The deployment serves `dist/` using the settings in `cloudflare.config.ts`.
+Unknown navigation paths fall back to `index.html`.
+Webpack remains the build tool. Cloudflare Workers Builds can use
+`npm run build` as the build command and `npx cf deploy ./dist` as the deploy
+command; `.nvmrc` selects Node.js 26.
 
 The Webpack configuration uses Node.js native TypeScript support; `ts-node` is
 no longer required. Bootstrap CSS is loaded from the CDN in `public/index.html`.

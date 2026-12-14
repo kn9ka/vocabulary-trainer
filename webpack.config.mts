@@ -9,6 +9,7 @@ const config: Configuration = {
   output: {
     path: path.resolve(import.meta.dirname, "dist"),
     clean: true,
+    publicPath: "/",
   },
   devServer: {
     host: "localhost",

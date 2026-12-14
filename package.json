@@ -9,9 +9,11 @@
     "build:prod": "webpack --mode=production --config-node-env=production",
     "watch": "webpack --watch",
     "serve": "webpack serve",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.cloudflare.json",
     "knip": "knip",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "deploy": "npm run build && cf deploy ./dist",
+    "deploy:check": "npm run build && cf deploy ./dist --dry-run"
   },
   "author": "",
   "license": "ISC",
@@ -32,6 +34,7 @@
     "@babel/preset-typescript": "^8.1.5",
     "@types/node": "^26.6.12",
     "babel-loader": "^10.1.1",
+    "cf": "^1.1.0",
     "html-webpack-plugin": "^5.6.8",
     "knip": "^6.56.0",
     "prettier": "^3.10.3",
@@ -41,6 +44,7 @@
     "webpack-dev-server": "^6.2.1"
   },
   "engines": {
-    "node": ">=26.0.0"
-  }
+    "node": ">=26.12.0"
+  },
+  "type": "module"
 }
